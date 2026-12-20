@@ -1,7 +1,4 @@
-var db = supabase.createClient(
-  "https://rirqudhswjxdqjxlyrky.supabase.co",
-  "sb_publishable_rLjFHPMjjShjx1aT88ETAA_FIZbIRWP",
-);
+var MESSENGER = "https://m.me/61557241619027";
 var $ = function (i) {
     return document.getElementById(i);
   },
@@ -104,30 +101,30 @@ $("close").onclick = function () {
 $("dlg").addEventListener("click", function (e) {
   if (e.target === $("dlg")) $("dlg").close();
 });
-$("form").addEventListener("submit", async function (e) {
+$("form").addEventListener("submit", function (e) {
   e.preventDefault();
-  var f = e.target,
-    btn = f.querySelector("button[type=submit]");
-  btn.disabled = true;
-  $("msg").textContent = "Sending...";
-  var r = await db.from("inquiries").insert([
-    {
-      project: cur.name,
-      price: cur.price,
-      name: f.name.value.trim(),
-      email: f.email.value.trim(),
-      contact: f.contact.value.trim(),
-      notes: f.notes.value.trim(),
-    },
-  ]);
-  btn.disabled = false;
-  if (r.error) {
-    console.error(r.error);
-    $("msg").textContent = "Could not send: " + r.error.message;
-    return;
+  var f = e.target;
+  var text = [
+    "Hi Rald! I want to avail: " + cur.name + " (from " + peso(cur.price) + ")",
+    "Name: " + f.name.value.trim(),
+    f.contact.value.trim() ? "Contact: " + f.contact.value.trim() : "",
+    f.notes.value.trim() ? "Notes: " + f.notes.value.trim() : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  var url = MESSENGER + "?text=" + encodeURIComponent(text);
+  var win = window.open(url, "_blank", "noopener");
+  if (navigator.clipboard)
+    navigator.clipboard.writeText(text).catch(function () {});
+  var msg = $("msg");
+  msg.textContent = win
+    ? "Messenger is opening. If the message box is empty, just paste (Ctrl+V) \u2013 your request is already copied."
+    : "";
+  if (!win) {
+    msg.innerHTML =
+      'Tap to continue: <a href="' +
+      url +
+      '" target="_blank" rel="noopener" style="color:#e9d8ff">Open Messenger</a>';
   }
-  $("msg").textContent =
-    "Request sent! I’ll contact you through your email soon.";
-  f.reset();
 });
 render();
