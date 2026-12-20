@@ -1,4 +1,3 @@
-
 var PROJECTS = [
   {
     id: "inventory",
@@ -13,7 +12,7 @@ var PROJECTS = [
       "Low-stock alerts",
       "Sales and stock reports",
     ],
-    ,
+    tech: ["PHP", "MySQL", "Bootstrap"],
   },
   {
     id: "pos",
