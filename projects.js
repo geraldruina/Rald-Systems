@@ -1,4 +1,3 @@
-/* Edit your systems here: name, category, price (PHP), days, description, features, tech */
 
 var PROJECTS = [
   {
