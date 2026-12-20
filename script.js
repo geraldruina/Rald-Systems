@@ -54,7 +54,7 @@ function render() {
           .join("") +
         '</div><div class="meta"><span>~' +
         p.days +
-        ' days</span><span class="price">From ' +
+        ' days</span><span class="price">' +
         peso(p.price) +
         '</span></div><div class="row"><button class="btn" data-open="' +
         p.id +
@@ -90,7 +90,7 @@ $("grid").addEventListener("click", function (e) {
     })
     .join("");
   $("dm").textContent = "About " + cur.days + " days";
-  $("dp").textContent = "From " + peso(cur.price);
+  $("dp").textContent = peso(cur.price);
   $("msg").textContent = "";
   $("dlg").showModal();
   if (b.dataset.avail) $("form").name.focus();
@@ -105,7 +105,7 @@ $("form").addEventListener("submit", function (e) {
   e.preventDefault();
   var f = e.target;
   var text = [
-    "Hi Rald! I want to avail: " + cur.name + " (from " + peso(cur.price) + ")",
+    "Hi Rald! I want to avail: " + cur.name + " (" + peso(cur.price) + ")",
     "Name: " + f.name.value.trim(),
     f.contact.value.trim() ? "Contact: " + f.contact.value.trim() : "",
     f.notes.value.trim() ? "Notes: " + f.notes.value.trim() : "",
