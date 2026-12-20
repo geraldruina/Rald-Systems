@@ -108,7 +108,7 @@ var PROJECTS = [
     id: "shop",
     name: "Online Store",
     cat: "Web",
-    price: 1000,
+    price: 700,
     days: 20,
     desc: "Product catalog, cart and order management for your store.",
     features: [
