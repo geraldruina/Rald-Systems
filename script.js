@@ -1,3 +1,10 @@
+if (typeof PROJECTS === "undefined") {
+  var em = document.getElementById("empty");
+  em.hidden = false;
+  em.textContent =
+    "Systems list not found. Make sure projects.js is uploaded in the same folder as index.html.";
+  throw new Error("projects.js is missing or failed to load");
+}
 var MESSENGER = "https://m.me/61557241619027";
 var $ = function (i) {
     return document.getElementById(i);
